@@ -26,8 +26,10 @@ python -m hilspy.fuzz vp-san.json --seconds 60 --length 15 --thorough
 
 ## Findings
 
-`findings/N_*.SYSTEM.json` is run with `python -m hilspy.fuzz SYSTEM.json --replay FILE`.
-It fails as long as the finding is there.
+These are fixed on this branch. The tests in `actuation_module/test/controller`
+fail without the fixes. `findings/N_*.SYSTEM.json` has the inputs; run with
+`python -m hilspy.fuzz SYSTEM.json --replay FILE`, it fails where the finding is
+there. The reference chart describes the controller with the fixes.
 
 1. Two consecutive trajectory points at the same place end the process: the
    spline of `resampleMPCTrajectoryByDistance` calls `std::exit(1)`. No

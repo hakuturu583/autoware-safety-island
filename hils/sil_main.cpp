@@ -30,7 +30,7 @@ ApprovedRequestMsg g_out{};
 bool g_has_out = false;
 bool g_ready = false;
 bool g_bad_steer = false, g_bad_odom = false, g_bad_accel = false;  // the last report is no number
-int g_blind_ticks = 0;  // NORMAL although one is
+int g_blind_ticks = 0;  // NORMAL although one is, past the longest timeout (0.5 s)
 int g_hold_ticks = 0;  // HOLD although every input has come
 
 int64_t sil_ns() {return static_cast<int64_t>(hils_now_ns()) + g_late_ns;}
@@ -229,7 +229,7 @@ void send_output()
   if (g_mode == "vp") {hils_can_send(0, &f); return;}
   put(c, 0, 1, finite ? 0 : 1);
   put(c, 1, 1, g_hold_ticks > 1);
-  put(c, 2, 1, g_blind_ticks > 2);
+  put(c, 2, 1, g_blind_ticks > 5);
   hils_can_send(0, &c);
 }
 }  // namespace

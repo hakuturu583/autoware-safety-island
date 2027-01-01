@@ -72,13 +72,10 @@ VP_SUPERVISE = """\
 now += 10.0;
 tick = fmod(now, 150.0) == 0.0;
 stop_event = false;
-if (Steering.rx_age == 0.0) {
-    t_steer = now;
-    /* "the last known steering": a report that is no number tells none */
-    if (Steering.Bad == 0.0) { reported = Steering.Angle; }
-}
-if (Odometry.rx_age == 0.0) { t_odom = now; speed_ok = Odometry.Bad == 0.0; }
-if (Acceleration.rx_age == 0.0) { t_accel = now; }
+/* Feedback that is no number is ignored: its watchdog owns the stop. */
+if (Steering.rx_age == 0.0 && Steering.Bad == 0.0) { t_steer = now; reported = Steering.Angle; }
+if (Odometry.rx_age == 0.0 && Odometry.Bad == 0.0) { t_odom = now; speed = Odometry.Speed; }
+if (Acceleration.rx_age == 0.0 && Acceleration.Bad == 0.0) { t_accel = now; }
 if (OperationMode.rx_age == 0.0) { t_mode = now; }
 
 /* One message of VisionPilot: who sent it, from which cycle and camera frame. */
@@ -122,7 +119,7 @@ if (stop_event) {
     if (!latched) {
         latched = true; fault += 1;
         t_latch = now;
-        v_latch = t_odom >= 0.0 && now - t_odom <= 400.0 && speed_ok ? Odometry.Speed : 0.0;
+        v_latch = t_odom >= 0.0 && now - t_odom <= 400.0 ? speed : 0.0;
     }
 }
 if (Reenable.rx_age == 0.0 && Reenable.Press != 0.0) { pressed = now; }
@@ -139,8 +136,12 @@ if (tick) {
     if (stale && !latched) {
         latched = true; fault += 1; pressed = -1.0;
         t_latch = now;
-        v_latch = !s_odom && t_odom >= 0.0 && speed_ok ? Odometry.Speed : 0.0;
+        v_latch = !s_odom && t_odom >= 0.0 ? speed : 0.0;
     }
+    /* A source that became stale after the press: the press did not answer that. */
+    if (latched && ((s_odom && t_odom + 400.0 > pressed) || (s_accel && t_accel + 400.0 > pressed)
+        || (s_steer && t_steer + 500.0 > pressed) || (s_beat && t_beat + 500.0 > pressed)
+        || (s_command && t_command + 1000.0 > pressed))) { pressed = -1.0; }
     if (pressed >= 0.0 && now - pressed >= 5000.0) { pressed = -1.0; }
     if (latched && pressed >= 0.0 && !stale && seen && has_command) { latched = false; pressed = -1.0; }
     Approved.Sequence += 1.0;
@@ -176,13 +177,13 @@ def vp():
     numbers = {"t_steer": -1.0, "t_odom": -1.0, "t_accel": -1.0, "t_mode": -1.0, "t_beat": -1.0, "t_command": -1.0,
                "pressed": -1.0, "now": 0.0, "reported": 0.0, "p_session": 1.0, "p_cycle": 100.0, "p_stamp": 1.0e6,
                "a_session": 0.0, "a_cycle": 0.0, "a_stamp": 0.0, "c_steer": 0.0, "c_speed": 0.0, "c_accel": 0.0,
-               "held_steer": 0.0, "t_latch": 0.0, "v_latch": 0.0}
+               "held_steer": 0.0, "speed": 0.0, "t_latch": 0.0, "v_latch": 0.0}
     variables = inputs("Steering", "Odometry", "Acceleration", "OperationMode", "Heartbeat", "Reenable", "Command")
     variables += [var("Approved.Decision", "Enumeration", "output", items=d, start="None"),
                   var("Approved.Fault", "Int32", "output")]
     variables += [var(f"Approved.{s}", causality="output") for s in ("Sequence", "Steer", "Velocity", "Accel", "NotFinite")]
     variables += [var(n, start=v) for n, v in numbers.items()]
-    variables += [var(n, "Boolean") for n in ("tick", "stop_event", "speed_ok", "has_command", "latched", "held")]
+    variables += [var(n, "Boolean") for n in ("tick", "stop_event", "has_command", "latched", "held")]
     variables += [var("fault", "Int32"), var("retired", "Int32"), var("decision", "Int32", start=3)]
     names = ["Hold", "Normal", "SiStop"]
     number = {"Hold": 2, "Normal": 0, "SiStop": 1}
