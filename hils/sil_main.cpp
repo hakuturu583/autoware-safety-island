@@ -31,7 +31,7 @@ bool g_has_out = false;
 bool g_ready = false;
 bool g_bad_steer = false, g_bad_odom = false, g_bad_accel = false;  // the last report is no number
 int g_blind_ticks = 0;  // NORMAL although one is, past the longest timeout (0.5 s)
-int g_hold_ticks = 0;  // HOLD although every input has come
+int g_hold_ticks = 0;  // HOLD although every input has come, and is a number
 
 int64_t sil_ns() {return static_cast<int64_t>(hils_now_ns()) + g_late_ns;}
 
@@ -266,9 +266,9 @@ void sil::next_step()
   hils_can_frame f;
   while (hils_can_receive(0, &f)) {on_frame(f);}
   static bool steer = false, odom = false, accel = false, mode = false, plan = false;
-  steer |= sil::inbox.count("/vehicle/status/steering_status") != 0;
-  odom |= sil::inbox.count("/localization/kinematic_state") != 0;
-  accel |= sil::inbox.count("/localization/acceleration") != 0;
+  steer |= !g_bad_steer && sil::inbox.count("/vehicle/status/steering_status") != 0;
+  odom |= !g_bad_odom && sil::inbox.count("/localization/kinematic_state") != 0;
+  accel |= !g_bad_accel && sil::inbox.count("/localization/acceleration") != 0;
   mode |= sil::inbox.count("/system/operation_mode/state") != 0;
   if (const auto it = sil::inbox.find("/planning/trajectory"); it != sil::inbox.end()) {
     plan |= static_cast<const TrajectoryMsg_Raw *>(it->second.get())->points._length >= 3;
