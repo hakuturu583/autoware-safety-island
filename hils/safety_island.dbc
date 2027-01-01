@@ -1,0 +1,88 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: HOST SI
+
+BO_ 16 Steering: 8 HOST
+ SG_ Angle : 0|16@1- (0.001,0) [-0.8|0.8] "" SI
+ SG_ Bad : 16|1@1+ (1,0) [0|1] "" SI
+
+BO_ 17 Odometry: 8 HOST
+ SG_ Speed : 0|16@1- (0.1,0) [-5|70] "" SI
+ SG_ Bad : 16|1@1+ (1,0) [0|1] "" SI
+ SG_ X : 17|11@1- (0.05,0) [-51|51] "" SI
+ SG_ Yaw : 28|9@1- (0.0125,0) [-3.2|3.1875] "" SI
+
+BO_ 18 Acceleration: 8 HOST
+ SG_ X : 0|16@1- (0.01,0) [-6|6] "" SI
+ SG_ Bad : 16|1@1+ (1,0) [0|1] "" SI
+
+BO_ 19 OperationMode: 8 HOST
+ SG_ Disabled : 0|1@1+ (1,0) [0|1] "" SI
+ SG_ Stop : 1|1@1+ (1,0) [0|1] "" SI
+
+BO_ 20 Heartbeat: 8 HOST
+ SG_ Unused : 0|1@1+ (1,0) [0|1] "" SI
+
+BO_ 21 Reenable: 8 HOST
+ SG_ Press : 0|1@1+ (1,0) [0|1] "" SI
+
+BO_ 32 Command: 8 HOST
+ SG_ Steer : 0|12@1- (0.001,0) [-0.8|0.8] "" SI
+ SG_ Speed : 12|12@1- (0.1,0) [-5|70] "" SI
+ SG_ Accel : 24|12@1- (0.01,0) [-8|8] "" SI
+ SG_ Id : 40|3@1+ (1,0) [0|7] "" SI
+ SG_ Bad : 43|2@1+ (1,0) [0|3] "" SI
+ SG_ Invalid : 45|1@1+ (1,0) [0|1] "" SI
+ SG_ NoStamp : 46|1@1+ (1,0) [0|1] "" SI
+
+BO_ 33 Trajectory: 8 HOST
+ SG_ Points : 0|6@1- (1,0) [-20|31] "" SI
+ SG_ Spacing : 6|8@1- (0.01,0) [-1|1.27] "" SI
+ SG_ Speed : 14|9@1- (0.1,0) [-10|20] "" SI
+ SG_ Offset : 23|8@1- (0.05,0) [-6.4|6.35] "" SI
+ SG_ Heading : 31|8@1- (0.025,0) [-3.2|3.175] "" SI
+ SG_ Curvature : 39|8@1- (0.002,0) [-0.256|0.254] "" SI
+ SG_ Shape : 47|3@1+ (1,0) [0|7] "" SI
+ SG_ Id : 50|2@1+ (1,0) [0|2] "" SI
+
+BO_ 34 Reference: 8 HOST
+ SG_ A : 0|8@1- (0.001,0) [-0.128|0.127] "" SI
+ SG_ B : 8|8@1- (0.01,0) [-1.28|1.27] "" SI
+ SG_ C : 16|8@1- (0.05,0) [-6.4|6.35] "" SI
+ SG_ XMax : 24|8@1- (0.2,0) [-25.6|25.4] "" SI
+ SG_ V0 : 32|8@1- (0.1,0) [-5|12.7] "" SI
+ SG_ V1 : 40|8@1- (0.1,0) [-5|12.7] "" SI
+ SG_ Horizon : 48|5@1- (1,0) [-10|15] "" SI
+
+BO_ 48 Approved: 8 SI
+ SG_ Decision : 0|2@1+ (1,0) [0|3] "" HOST
+ SG_ Fault : 2|6@1+ (1,0) [0|63] "" HOST
+ SG_ Sequence : 8|16@1+ (1,0) [0|65535] "" HOST
+ SG_ Steer : 24|12@1- (0.001,0) [-2|2] "" HOST
+ SG_ Velocity : 36|10@1+ (0.1,0) [0|102] "" HOST
+ SG_ Accel : 46|10@1- (0.02,0) [-10|10] "" HOST
+ SG_ NotFinite : 56|1@1+ (1,0) [0|1] "" HOST
+
+BO_ 49 Never: 8 SI
+ SG_ NotFinite : 0|1@1+ (1,0) [0|1] "" HOST
+ SG_ HoldForever : 1|1@1+ (1,0) [0|1] "" HOST
+ SG_ BlindNormal : 2|1@1+ (1,0) [0|1] "" HOST
+
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 16 100;
+BA_ "GenMsgCycleTime" BO_ 17 50;
+BA_ "GenMsgCycleTime" BO_ 18 50;
+BA_ "GenMsgCycleTime" BO_ 19 100;
+BA_ "GenMsgCycleTime" BO_ 20 100;
+BA_ "GenMsgCycleTime" BO_ 21 100;
+BA_ "GenMsgCycleTime" BO_ 32 100;
+BA_ "GenMsgCycleTime" BO_ 33 100;
+BA_ "GenMsgCycleTime" BO_ 34 100;
+BA_ "GenMsgCycleTime" BO_ 48 10;
+BA_ "GenMsgCycleTime" BO_ 49 10;
+VAL_ 48 Decision 0 "Normal" 1 "SiStop" 2 "Hold" 3 "None" ;

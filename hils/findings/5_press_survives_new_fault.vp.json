@@ -1,0 +1,81 @@
+{
+  "differences": [
+    {
+      "actual": 0,
+      "at": 1.35,
+      "bus": "can0",
+      "expected": 1,
+      "inputs": [
+        {
+          "at": 1.0,
+          "set": {
+            "Command.Steer": 0.7
+          }
+        },
+        {
+          "at": 1.15,
+          "set": {
+            "Reenable.Press": 1
+          }
+        },
+        {
+          "at": 1.25,
+          "set": {
+            "Reenable.Press": 0
+          }
+        }
+      ],
+      "kind": "value",
+      "message": "Approved",
+      "signal": "Decision",
+      "until": 2.0
+    }
+  ],
+  "ecu": "SI",
+  "frames": 588790,
+  "runs": 526,
+  "transitions": [
+    {
+      "from": "Boot",
+      "guard": "decision == 2",
+      "taken": true,
+      "to": "Hold"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Normal",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "SiStop",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    }
+  ]
+}

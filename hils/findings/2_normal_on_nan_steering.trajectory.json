@@ -1,0 +1,267 @@
+{
+  "differences": [
+    {
+      "actual": 1,
+      "at": 0.45,
+      "bus": "can0",
+      "expected": 0,
+      "inputs": [
+        {
+          "at": 0.0,
+          "set": {
+            "Steering.Bad": 1
+          }
+        }
+      ],
+      "kind": "value",
+      "message": "Never",
+      "signal": "BlindNormal",
+      "until": 0.45
+    }
+  ],
+  "ecu": "SI",
+  "frames": 41497,
+  "runs": 159,
+  "transitions": [
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 1",
+      "taken": true,
+      "to": "Shape1"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 2",
+      "taken": true,
+      "to": "Shape2"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 3",
+      "taken": true,
+      "to": "Shape3"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 4",
+      "taken": true,
+      "to": "Shape4"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 5",
+      "taken": true,
+      "to": "Shape5"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 6",
+      "taken": true,
+      "to": "Shape6"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Shape == 7",
+      "taken": true,
+      "to": "Shape7"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Points < -15",
+      "taken": true,
+      "to": "Few"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Spacing < -0.95",
+      "taken": true,
+      "to": "Close"
+    },
+    {
+      "from": "Usual",
+      "guard": "Trajectory.Speed < -5.5",
+      "taken": true,
+      "to": "Backwards"
+    },
+    {
+      "from": "Usual",
+      "guard": "fabs(Trajectory.Offset) > 3.0",
+      "taken": true,
+      "to": "Far"
+    },
+    {
+      "from": "Usual",
+      "guard": "fabs(Trajectory.Heading) > 1.5",
+      "taken": true,
+      "to": "Across"
+    },
+    {
+      "from": "Usual",
+      "guard": "fabs(Trajectory.Curvature) > 0.2",
+      "taken": true,
+      "to": "Bent"
+    },
+    {
+      "from": "Usual",
+      "guard": "Odometry.Bad != 0.0",
+      "taken": true,
+      "to": "OldSpeed"
+    },
+    {
+      "from": "Usual",
+      "guard": "Steering.Bad != 0.0",
+      "taken": true,
+      "to": "OldSteer"
+    },
+    {
+      "from": "Usual",
+      "guard": "fabs(Odometry.X) > 20.0",
+      "taken": true,
+      "to": "Moved"
+    },
+    {
+      "from": "Usual",
+      "guard": "fabs(Odometry.Yaw) > 1.5",
+      "taken": true,
+      "to": "Turned"
+    },
+    {
+      "from": "Usual",
+      "guard": "Odometry.Speed > 30.0",
+      "taken": true,
+      "to": "Fast"
+    },
+    {
+      "from": "Usual",
+      "guard": "Odometry.Speed < -1.0",
+      "taken": true,
+      "to": "Reversing"
+    },
+    {
+      "from": "Usual",
+      "guard": "OperationMode.Disabled != 0.0",
+      "taken": true,
+      "to": "Disabled"
+    },
+    {
+      "from": "Shape1",
+      "guard": "!(Trajectory.Shape == 1)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape2",
+      "guard": "!(Trajectory.Shape == 2)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape3",
+      "guard": "!(Trajectory.Shape == 3)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape4",
+      "guard": "!(Trajectory.Shape == 4)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape5",
+      "guard": "!(Trajectory.Shape == 5)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape6",
+      "guard": "!(Trajectory.Shape == 6)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Shape7",
+      "guard": "!(Trajectory.Shape == 7)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Few",
+      "guard": "!(Trajectory.Points < -15)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Close",
+      "guard": "!(Trajectory.Spacing < -0.95)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Backwards",
+      "guard": "!(Trajectory.Speed < -5.5)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Far",
+      "guard": "!(fabs(Trajectory.Offset) > 3.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Across",
+      "guard": "!(fabs(Trajectory.Heading) > 1.5)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Bent",
+      "guard": "!(fabs(Trajectory.Curvature) > 0.2)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "OldSpeed",
+      "guard": "!(Odometry.Bad != 0.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "OldSteer",
+      "guard": "!(Steering.Bad != 0.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Moved",
+      "guard": "!(fabs(Odometry.X) > 20.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Turned",
+      "guard": "!(fabs(Odometry.Yaw) > 1.5)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Fast",
+      "guard": "!(Odometry.Speed > 30.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Reversing",
+      "guard": "!(Odometry.Speed < -1.0)",
+      "taken": true,
+      "to": "Usual"
+    },
+    {
+      "from": "Disabled",
+      "guard": "!(OperationMode.Disabled != 0.0)",
+      "taken": true,
+      "to": "Usual"
+    }
+  ]
+}

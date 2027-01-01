@@ -1,0 +1,417 @@
+{
+  "name": "SafetyIslandReference",
+  "description": "What SI_CONTROL must never do",
+  "step": 0.01,
+  "initial": "Supervise",
+  "variables": [
+    {
+      "name": "Steering.Angle",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Steering.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Steering.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Speed",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.X",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Yaw",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.X",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.Disabled",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.Stop",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reenable.Press",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reenable.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.A",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.B",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.C",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.XMax",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.V0",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.V1",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.Horizon",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reference.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.NotFinite",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.HoldForever",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.BlindNormal",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "elapsed_ok",
+      "causality": "local",
+      "type": "Boolean"
+    }
+  ],
+  "states": [
+    {
+      "id": "Supervise",
+      "x": 30,
+      "y": 40,
+      "w": 900,
+      "h": 420,
+      "initial": "Usual",
+      "during": "if (Reference.rx_age < 0.3) { elapsed_ok = true; }"
+    },
+    {
+      "id": "Usual",
+      "parent": "Supervise",
+      "x": 80,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Short",
+      "parent": "Supervise",
+      "x": 370,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Bent",
+      "parent": "Supervise",
+      "x": 660,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Across",
+      "parent": "Supervise",
+      "x": 950,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Far",
+      "parent": "Supervise",
+      "x": 1240,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Stop",
+      "parent": "Supervise",
+      "x": 1530,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "NoHorizon",
+      "parent": "Supervise",
+      "x": 1820,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "OldSpeed",
+      "parent": "Supervise",
+      "x": 2110,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "OldSteer",
+      "parent": "Supervise",
+      "x": 2400,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Moved",
+      "parent": "Supervise",
+      "x": 2690,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Turned",
+      "parent": "Supervise",
+      "x": 2980,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Fast",
+      "parent": "Supervise",
+      "x": 3270,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Reversing",
+      "parent": "Supervise",
+      "x": 3560,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Disabled",
+      "parent": "Supervise",
+      "x": 3850,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Usual",
+      "to": "Short",
+      "guard": "Reference.XMax < -22.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Bent",
+      "guard": "fabs(Reference.A) > 0.1"
+    },
+    {
+      "from": "Usual",
+      "to": "Across",
+      "guard": "fabs(Reference.B) > 1.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Far",
+      "guard": "fabs(Reference.C) > 3.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Stop",
+      "guard": "Reference.V1 <= -5.0"
+    },
+    {
+      "from": "Usual",
+      "to": "NoHorizon",
+      "guard": "Reference.Horizon < -8.0"
+    },
+    {
+      "from": "Usual",
+      "to": "OldSpeed",
+      "guard": "Odometry.Bad != 0.0"
+    },
+    {
+      "from": "Usual",
+      "to": "OldSteer",
+      "guard": "Steering.Bad != 0.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Moved",
+      "guard": "fabs(Odometry.X) > 20.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Turned",
+      "guard": "fabs(Odometry.Yaw) > 1.5"
+    },
+    {
+      "from": "Usual",
+      "to": "Fast",
+      "guard": "Odometry.Speed > 30.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Reversing",
+      "guard": "Odometry.Speed < -1.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Disabled",
+      "guard": "OperationMode.Disabled != 0.0"
+    },
+    {
+      "from": "Short",
+      "to": "Usual",
+      "guard": "!(Reference.XMax < -22.0)"
+    },
+    {
+      "from": "Bent",
+      "to": "Usual",
+      "guard": "!(fabs(Reference.A) > 0.1)"
+    },
+    {
+      "from": "Across",
+      "to": "Usual",
+      "guard": "!(fabs(Reference.B) > 1.0)"
+    },
+    {
+      "from": "Far",
+      "to": "Usual",
+      "guard": "!(fabs(Reference.C) > 3.0)"
+    },
+    {
+      "from": "Stop",
+      "to": "Usual",
+      "guard": "!(Reference.V1 <= -5.0)"
+    },
+    {
+      "from": "NoHorizon",
+      "to": "Usual",
+      "guard": "!(Reference.Horizon < -8.0)"
+    },
+    {
+      "from": "OldSpeed",
+      "to": "Usual",
+      "guard": "!(Odometry.Bad != 0.0)"
+    },
+    {
+      "from": "OldSteer",
+      "to": "Usual",
+      "guard": "!(Steering.Bad != 0.0)"
+    },
+    {
+      "from": "Moved",
+      "to": "Usual",
+      "guard": "!(fabs(Odometry.X) > 20.0)"
+    },
+    {
+      "from": "Turned",
+      "to": "Usual",
+      "guard": "!(fabs(Odometry.Yaw) > 1.5)"
+    },
+    {
+      "from": "Fast",
+      "to": "Usual",
+      "guard": "!(Odometry.Speed > 30.0)"
+    },
+    {
+      "from": "Reversing",
+      "to": "Usual",
+      "guard": "!(Odometry.Speed < -1.0)"
+    },
+    {
+      "from": "Disabled",
+      "to": "Usual",
+      "guard": "!(OperationMode.Disabled != 0.0)"
+    }
+  ]
+}

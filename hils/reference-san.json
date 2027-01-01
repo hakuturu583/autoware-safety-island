@@ -1,0 +1,27 @@
+{
+  "description": "SI_CONTROL with VisionPilot's reference",
+  "buses": {
+    "can0": {
+      "url": "mem://reference",
+      "codec": "dbc:safety_island.dbc"
+    }
+  },
+  "ecus": {
+    "SI": {
+      "command": [
+        "build-san/si_sil",
+        "si",
+        "vp"
+      ],
+      "node": "SI",
+      "timeout": 20.0
+    }
+  },
+  "compare": {
+    "SI": {
+      "reference": {
+        "model": "reference.chart.json"
+      }
+    }
+  }
+}

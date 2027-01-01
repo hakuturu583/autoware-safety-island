@@ -1,0 +1,32 @@
+{
+  "description": "VP_CONTROL against its specification",
+  "buses": {
+    "can0": {
+      "url": "mem://vp",
+      "codec": "dbc:safety_island.dbc"
+    }
+  },
+  "ecus": {
+    "SI": {
+      "command": [
+        "build-san/si_sil",
+        "vp",
+        "vp"
+      ],
+      "node": "SI",
+      "timeout": 20.0
+    }
+  },
+  "compare": {
+    "SI": {
+      "reference": {
+        "model": "vp.chart.json"
+      },
+      "tolerance": {
+        "Approved.Steer": 0.0011,
+        "Approved.Velocity": 0.11,
+        "Approved.Accel": 0.021
+      }
+    }
+  }
+}

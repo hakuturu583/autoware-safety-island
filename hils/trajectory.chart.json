@@ -1,0 +1,555 @@
+{
+  "name": "SafetyIslandTrajectory",
+  "description": "What SI_CONTROL must never do",
+  "step": 0.01,
+  "initial": "Supervise",
+  "variables": [
+    {
+      "name": "Steering.Angle",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Steering.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Steering.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Speed",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.X",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.Yaw",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Odometry.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.X",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.Bad",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Acceleration.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.Disabled",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.Stop",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "OperationMode.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reenable.Press",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Reenable.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Points",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Spacing",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Speed",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Offset",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Heading",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Curvature",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Shape",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.Id",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Trajectory.rx_age",
+      "causality": "input",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.NotFinite",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.HoldForever",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "Never.BlindNormal",
+      "causality": "output",
+      "type": "Float64"
+    },
+    {
+      "name": "elapsed_ok",
+      "causality": "local",
+      "type": "Boolean"
+    }
+  ],
+  "states": [
+    {
+      "id": "Supervise",
+      "x": 30,
+      "y": 40,
+      "w": 900,
+      "h": 420,
+      "initial": "Usual",
+      "during": "if (Trajectory.rx_age < 0.3) { elapsed_ok = true; }"
+    },
+    {
+      "id": "Usual",
+      "parent": "Supervise",
+      "x": 80,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape1",
+      "parent": "Supervise",
+      "x": 370,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape2",
+      "parent": "Supervise",
+      "x": 660,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape3",
+      "parent": "Supervise",
+      "x": 950,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape4",
+      "parent": "Supervise",
+      "x": 1240,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape5",
+      "parent": "Supervise",
+      "x": 1530,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape6",
+      "parent": "Supervise",
+      "x": 1820,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Shape7",
+      "parent": "Supervise",
+      "x": 2110,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Few",
+      "parent": "Supervise",
+      "x": 2400,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Close",
+      "parent": "Supervise",
+      "x": 2690,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Backwards",
+      "parent": "Supervise",
+      "x": 2980,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Far",
+      "parent": "Supervise",
+      "x": 3270,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Across",
+      "parent": "Supervise",
+      "x": 3560,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Bent",
+      "parent": "Supervise",
+      "x": 3850,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "OldSpeed",
+      "parent": "Supervise",
+      "x": 4140,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "OldSteer",
+      "parent": "Supervise",
+      "x": 4430,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Moved",
+      "parent": "Supervise",
+      "x": 4720,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Turned",
+      "parent": "Supervise",
+      "x": 5010,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Fast",
+      "parent": "Supervise",
+      "x": 5300,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Reversing",
+      "parent": "Supervise",
+      "x": 5590,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    },
+    {
+      "id": "Disabled",
+      "parent": "Supervise",
+      "x": 5880,
+      "y": 220,
+      "w": 180,
+      "h": 80,
+      "entry": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Usual",
+      "to": "Shape1",
+      "guard": "Trajectory.Shape == 1"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape2",
+      "guard": "Trajectory.Shape == 2"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape3",
+      "guard": "Trajectory.Shape == 3"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape4",
+      "guard": "Trajectory.Shape == 4"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape5",
+      "guard": "Trajectory.Shape == 5"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape6",
+      "guard": "Trajectory.Shape == 6"
+    },
+    {
+      "from": "Usual",
+      "to": "Shape7",
+      "guard": "Trajectory.Shape == 7"
+    },
+    {
+      "from": "Usual",
+      "to": "Few",
+      "guard": "Trajectory.Points < -15"
+    },
+    {
+      "from": "Usual",
+      "to": "Close",
+      "guard": "Trajectory.Spacing < -0.95"
+    },
+    {
+      "from": "Usual",
+      "to": "Backwards",
+      "guard": "Trajectory.Speed < -5.5"
+    },
+    {
+      "from": "Usual",
+      "to": "Far",
+      "guard": "fabs(Trajectory.Offset) > 3.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Across",
+      "guard": "fabs(Trajectory.Heading) > 1.5"
+    },
+    {
+      "from": "Usual",
+      "to": "Bent",
+      "guard": "fabs(Trajectory.Curvature) > 0.2"
+    },
+    {
+      "from": "Usual",
+      "to": "OldSpeed",
+      "guard": "Odometry.Bad != 0.0"
+    },
+    {
+      "from": "Usual",
+      "to": "OldSteer",
+      "guard": "Steering.Bad != 0.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Moved",
+      "guard": "fabs(Odometry.X) > 20.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Turned",
+      "guard": "fabs(Odometry.Yaw) > 1.5"
+    },
+    {
+      "from": "Usual",
+      "to": "Fast",
+      "guard": "Odometry.Speed > 30.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Reversing",
+      "guard": "Odometry.Speed < -1.0"
+    },
+    {
+      "from": "Usual",
+      "to": "Disabled",
+      "guard": "OperationMode.Disabled != 0.0"
+    },
+    {
+      "from": "Shape1",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 1)"
+    },
+    {
+      "from": "Shape2",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 2)"
+    },
+    {
+      "from": "Shape3",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 3)"
+    },
+    {
+      "from": "Shape4",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 4)"
+    },
+    {
+      "from": "Shape5",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 5)"
+    },
+    {
+      "from": "Shape6",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 6)"
+    },
+    {
+      "from": "Shape7",
+      "to": "Usual",
+      "guard": "!(Trajectory.Shape == 7)"
+    },
+    {
+      "from": "Few",
+      "to": "Usual",
+      "guard": "!(Trajectory.Points < -15)"
+    },
+    {
+      "from": "Close",
+      "to": "Usual",
+      "guard": "!(Trajectory.Spacing < -0.95)"
+    },
+    {
+      "from": "Backwards",
+      "to": "Usual",
+      "guard": "!(Trajectory.Speed < -5.5)"
+    },
+    {
+      "from": "Far",
+      "to": "Usual",
+      "guard": "!(fabs(Trajectory.Offset) > 3.0)"
+    },
+    {
+      "from": "Across",
+      "to": "Usual",
+      "guard": "!(fabs(Trajectory.Heading) > 1.5)"
+    },
+    {
+      "from": "Bent",
+      "to": "Usual",
+      "guard": "!(fabs(Trajectory.Curvature) > 0.2)"
+    },
+    {
+      "from": "OldSpeed",
+      "to": "Usual",
+      "guard": "!(Odometry.Bad != 0.0)"
+    },
+    {
+      "from": "OldSteer",
+      "to": "Usual",
+      "guard": "!(Steering.Bad != 0.0)"
+    },
+    {
+      "from": "Moved",
+      "to": "Usual",
+      "guard": "!(fabs(Odometry.X) > 20.0)"
+    },
+    {
+      "from": "Turned",
+      "to": "Usual",
+      "guard": "!(fabs(Odometry.Yaw) > 1.5)"
+    },
+    {
+      "from": "Fast",
+      "to": "Usual",
+      "guard": "!(Odometry.Speed > 30.0)"
+    },
+    {
+      "from": "Reversing",
+      "to": "Usual",
+      "guard": "!(Odometry.Speed < -1.0)"
+    },
+    {
+      "from": "Disabled",
+      "to": "Usual",
+      "guard": "!(OperationMode.Disabled != 0.0)"
+    }
+  ]
+}

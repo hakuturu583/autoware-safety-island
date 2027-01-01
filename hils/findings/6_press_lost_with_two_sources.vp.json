@@ -1,0 +1,94 @@
+{
+  "differences": [
+    {
+      "actual": 0,
+      "at": 5.1,
+      "bus": "can0",
+      "expected": 1,
+      "inputs": [
+        {
+          "at": 1.0,
+          "set": {
+            "Odometry.tx_enable": false,
+            "Command.tx_enable": false
+          }
+        },
+        {
+          "at": 3.0,
+          "set": {
+            "Reenable.Press": 1
+          }
+        },
+        {
+          "at": 3.1,
+          "set": {
+            "Reenable.Press": 0
+          }
+        },
+        {
+          "at": 4.0,
+          "set": {
+            "Odometry.tx_enable": true
+          }
+        },
+        {
+          "at": 5.0,
+          "set": {
+            "Command.tx_enable": true
+          }
+        }
+      ],
+      "kind": "value",
+      "message": "Approved",
+      "signal": "Decision",
+      "until": 6.0
+    }
+  ],
+  "ecu": "SI",
+  "frames": 588790,
+  "runs": 526,
+  "transitions": [
+    {
+      "from": "Boot",
+      "guard": "decision == 2",
+      "taken": true,
+      "to": "Hold"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Normal",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "SiStop",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    }
+  ]
+}

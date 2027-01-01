@@ -1,0 +1,27 @@
+{
+  "description": "SI_CONTROL with Autoware's trajectory",
+  "buses": {
+    "can0": {
+      "url": "mem://trajectory",
+      "codec": "dbc:safety_island.dbc"
+    }
+  },
+  "ecus": {
+    "SI": {
+      "command": [
+        "build/si_sil",
+        "si",
+        "autoware"
+      ],
+      "node": "SI",
+      "timeout": 20.0
+    }
+  },
+  "compare": {
+    "SI": {
+      "reference": {
+        "model": "trajectory.chart.json"
+      }
+    }
+  }
+}

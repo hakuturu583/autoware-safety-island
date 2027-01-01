@@ -1,0 +1,70 @@
+{
+  "differences": [
+    {
+      "actual": 1,
+      "at": 0.15,
+      "bus": "can0",
+      "expected": 0,
+      "inputs": [
+        {
+          "at": 0.0,
+          "set": {
+            "Command.Accel": 7,
+            "Steering.Bad": 1
+          }
+        }
+      ],
+      "kind": "value",
+      "message": "Approved",
+      "signal": "NotFinite",
+      "until": 0.15
+    }
+  ],
+  "ecu": "SI",
+  "frames": 515063,
+  "runs": 853,
+  "transitions": [
+    {
+      "from": "Boot",
+      "guard": "decision == 2",
+      "taken": true,
+      "to": "Hold"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Boot",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    },
+    {
+      "from": "Hold",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "Normal",
+      "guard": "decision == 1",
+      "taken": true,
+      "to": "SiStop"
+    },
+    {
+      "from": "SiStop",
+      "guard": "decision == 0",
+      "taken": true,
+      "to": "Normal"
+    }
+  ]
+}
